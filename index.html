@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DuoCore — Agência de Sites Profissionais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f5f2ee;
+  --bg2: #edeae5;
+  --surface: #ffffff;
+  --border: #e0dbd3;
+  --text: #1a1714;
+  --text-muted: #6b645c;
+  --text-light: #9c9590;
+  --copper: #b87333;
+  --copper-light: #d4956a;
+  --copper-dim: rgba(184,115,51,0.12);
+  --navy: #1a2744;
+  --shadow: 0 2px 20px rgba(26,23,20,0.08);
+  --shadow-lg: 0 8px 40px rgba(26,23,20,0.12);
+
+  --cta-bg: #1a1714;
+  --cta-text: #f5f2ee;
+  --cta-sub: rgba(240,237,232,0.65);
+  --cta-border: rgba(255,255,255,0.12);
+  --cta-ghost-color: #d4956a;
+  --cta-ghost-border: rgba(255,255,255,0.18);
+}
+
+[data-theme="dark"] {
+  --bg: #0e1220;
+  --bg2: #090f1a;
+  --surface: #131c30;
+  --border: rgba(255,255,255,0.10);
+  --text: #f0ede8;
+  --text-muted: #a8a39d;
+  --text-light: #6e6a65;
+  --copper: #c4834a;
+  --copper-light: #d4956a;
+  --copper-dim: rgba(196,131,74,0.13);
+  --navy: #1a2744;
+  --shadow: 0 2px 20px rgba(0,0,0,0.35);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.45);
+
+  --cta-bg: #060c18;
+  --cta-text: #f0ede8;
+  --cta-sub: rgba(240,237,232,0.60);
+  --cta-border: rgba(255,255,255,0.10);
+  --cta-ghost-color: #d4956a;
+  --cta-ghost-border: rgba(212,149,106,0.30);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background 0.35s, color 0.35s;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--copper); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 1rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s, background 0.35s, border-color 0.35s;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.logo span { color: var(--copper); }
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+nav ul a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+nav ul a:hover { color: var(--text); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.theme-toggle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+.theme-toggle:hover { border-color: var(--copper); color: var(--copper); }
+
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.55rem 1.4rem;
+  border-radius: 40px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover { opacity: 0.82; transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 3rem 5rem;
+  position: relative;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 1.25rem;
+}
+
+.tag::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--copper);
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--copper);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  max-width: 460px;
+  font-weight: 300;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-dark {
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.85rem 1.75rem;
+  border-radius: 40px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-dark:hover { opacity: 0.82; transform: translateY(-2px); }
+
+.btn-outline {
+  color: var(--text);
+  padding: 0.85rem 1.5rem;
+  border-radius: 40px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-outline:hover { border-color: var(--copper); background: var(--copper-dim); }
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-num span { color: var(--copper); }
+.stat-lbl { font-size: 0.72rem; color: var(--text-light); margin-top: 0.25rem; }
+
+/* HERO mockup */
+.hero-mockup {
+  position: relative;
+}
+
+.mockup-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.mock-bar {
+  background: var(--bg2);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dot { width: 9px; height: 9px; border-radius: 50%; }
+.dr { background: #ff5f57; } .dy { background: #febc2e; } .dg { background: #28c840; }
+
+.mock-url {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.22rem 0.8rem;
+  font-size: 0.68rem;
+  color: var(--text-light);
+  margin-left: 0.6rem;
+  flex: 1;
+}
+
+.mock-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+.mock-hero-block {
+  background: var(--bg2);
+  border-radius: 10px;
+  padding: 1.4rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mline {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+}
+.mline.accent { background: linear-gradient(90deg, var(--copper), var(--copper-light)); width: 35%; height: 4px; }
+.mline.h14 { height: 14px; width: 75%; }
+.mline.h10 { height: 10px; width: 55%; }
+.mline.w40 { width: 40%; height: 7px; }
+
+.mock-btns { display: flex; gap: 8px; margin-top: 4px; }
+.mbtn1 { height: 26px; width: 85px; border-radius: 20px; background: var(--text); opacity: 0.85; }
+.mbtn2 { height: 26px; width: 70px; border-radius: 20px; background: var(--border); }
+
+.mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.mock-mini {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.mini-icon {
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: var(--copper-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  color: var(--copper);
+}
+
+.float-pill {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  white-space: nowrap;
+}
+.float-pill i { color: var(--copper); font-size: 0.85rem; }
+.fp1 { top: -18px; right: -20px; animation: floatA 4s ease-in-out infinite; }
+.fp2 { bottom: 12px; left: -28px; animation: floatB 5s ease-in-out infinite; }
+
+@keyframes floatA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes floatB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* ── SECTIONS ── */
+section { padding: 6rem 3rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.75rem;
+}
+.section-tag::before { content: ''; width: 18px; height: 1px; background: var(--copper); }
+
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.85rem;
+}
+
+.lead {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.78;
+  max-width: 540px;
+  font-weight: 300;
+}
+
+/* ── PROCESS ── */
+.process-sec { background: var(--bg2); }
+
+.process-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: end;
+  margin-bottom: 3.5rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.step {
+  background: var(--surface);
+  padding: 2rem 1.4rem;
+  position: relative;
+  transition: background 0.2s;
+}
+.step:hover { background: var(--bg); }
+
+.step::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.step:hover::after { transform: scaleX(1); }
+
+.step-num {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--copper);
+  margin-bottom: 1.25rem;
+}
+
+.step-icon {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--copper);
+  margin-bottom: 1rem;
+  background: var(--copper-dim);
+}
+
+.step-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 0.92rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.step-desc { font-size: 0.77rem; color: var(--text-muted); line-height: 1.65; }
+
+/* ── PLANS ── */
+.plans-sec { background: var(--bg); }
+
+.plans-head { text-align: center; margin-bottom: 3.5rem; }
+.plans-head .section-tag { justify-content: center; }
+.plans-head .section-tag::before { display: none; }
+.plans-head h2 { margin: 0 auto 0.85rem; }
+.plans-head .lead { margin: 0 auto; text-align: center; }
+
+.plan-group-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  padding-left: 2px;
+}
+
+.plans-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.g3 { grid-template-columns: repeat(3,1fr); }
+.g2 { grid-template-columns: 1fr 1fr; }
+
+.plan {
+  background: var(--surface);
+  padding: 2.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: background 0.2s;
+  overflow: hidden;
+}
+.plan:hover { background: var(--bg); }
+
+.plan::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--copper), var(--copper-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.plan:hover::before,
+.plan.featured::before { transform: scaleX(1); }
+
+.plan.featured { background: var(--bg2); }
+.plan.featured:hover { background: var(--bg); }
+
+.badge {
+  display: inline-block;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 3px;
+  margin-bottom: 1.1rem;
+  width: fit-content;
+}
+.badge-fill {
+  background: var(--text);
+  color: var(--bg);
+}
+.badge-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.plan-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.plan-target { font-size: 0.77rem; color: var(--text-muted); margin-bottom: 1.4rem; line-height: 1.55; }
+
+.plan-price {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.45rem;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.plan-type { font-size: 0.7rem; color: var(--text-light); margin-top: 0.25rem; }
+
+.plan-maint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.plan-maint strong { color: var(--copper); font-weight: 600; }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 1.4rem 0;
+}
+
+ul.feats { list-style: none; flex: 1; }
+ul.feats li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+ul.feats li:last-child { border-bottom: none; }
+ul.feats li i { color: var(--copper); font-size: 0.58rem; margin-top: 0.38rem; flex-shrink: 0; }
+
+.plan-btn {
+  display: block;
+  text-align: center;
+  padding: 0.7rem;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  margin-top: 1.75rem;
+  transition: all 0.2s;
+}
+.plan-btn:hover { border-color: var(--copper); background: var(--copper-dim); }
+.plan-btn.fill {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.plan-btn.fill:hover { opacity: 0.85; }
+
+/* ── PORTFOLIO ── */
+.portfolio-sec { background: var(--bg2); }
+
+.portfolio-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  gap: 1.5rem;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.pf-card {
+  position: relative;
+  background: var(--surface);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4/3;
+}
+
+.pf-thumb {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s;
+}
+.pf-card:hover .pf-thumb { transform: scale(1.04); }
+
+.pf-preview {
+  width: 78%;
+  background: var(--bg);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.pf-bar {
+  background: var(--bg2);
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 7px;
+  border-bottom: 1px solid var(--border);
+}
+.pf-dot { width: 5px; height: 5px; border-radius: 50%; }
+.pf-body { padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.prow { height: 6px; border-radius: 3px; background: var(--border); }
+.prow.ac { background: linear-gradient(90deg, var(--copper), var(--copper-light)); width: 38%; }
+.prow.w80 { width: 80%; }
+.prow.w65 { width: 65%; }
+.pcols { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.pcol { background: var(--bg2); border-radius: 3px; height: 22px; }
+
+.pf-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,23,20,0.92) 0%, rgba(26,23,20,0.4) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.4rem;
+  opacity: 0;
+  transform: translateY(20%);
+  transition: all 0.3s;
+}
+.pf-card:hover .pf-overlay { opacity: 1; transform: translateY(0); }
+
+.pf-cat {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--copper-light);
+  margin-bottom: 0.3rem;
+}
+.pf-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  color: #f0ede8;
+  margin-bottom: 0.3rem;
+}
+.pf-desc { font-size: 0.73rem; color: rgba(240,237,232,0.72); line-height: 1.5; }
+
+.pf-card:nth-child(1) .pf-thumb { background: #d6cec5; }
+.pf-card:nth-child(2) .pf-thumb { background: #c5cdd6; }
+.pf-card:nth-child(3) .pf-thumb { background: #c5d6cc; }
+.pf-card:nth-child(4) .pf-thumb { background: #d6c5cc; }
+.pf-card:nth-child(5) .pf-thumb { background: #d6d3c5; }
+.pf-card:nth-child(6) .pf-thumb { background: #cac5d6; }
+
+[data-theme="dark"] .pf-card:nth-child(1) .pf-thumb { background: #0f2250; }
+[data-theme="dark"] .pf-card:nth-child(2) .pf-thumb { background: #111a2a; }
+[data-theme="dark"] .pf-card:nth-child(3) .pf-thumb { background: #0a2030; }
+[data-theme="dark"] .pf-card:nth-child(4) .pf-thumb { background: #1a1030; }
+[data-theme="dark"] .pf-card:nth-child(5) .pf-thumb { background: #0d2015; }
+[data-theme="dark"] .pf-card:nth-child(6) .pf-thumb { background: #2a1000; }
+
+/* ── MARKETING ── */
+.mkt-sec { background: var(--bg); }
+
+.mkt-head {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.mkt-head .sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.75rem;
+}
+
+.mkt-head h2 {
+  margin: 0 auto 0.85rem;
+}
+
+.mkt-head .sec-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.78;
+  max-width: 540px;
+  font-weight: 300;
+  margin: 0 auto;
+}
+
+.mkt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.mkt-card {
+  background: var(--surface);
+  padding: 2.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  transition: background 0.2s;
+  overflow: hidden;
+}
+.mkt-card:hover { background: var(--bg); }
+
+.mkt-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--copper), var(--copper-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.mkt-card:hover::before { transform: scaleX(1); }
+
+.mkt-icon-wrap {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--copper-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--copper);
+  flex-shrink: 0;
+}
+
+.mkt-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.mkt-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.mkt-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.mkt-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0.5rem;
+}
+
+.mkt-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  padding: 0.38rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.mkt-list li:last-child { border-bottom: none; }
+.mkt-list li i { color: var(--copper); font-size: 0.65rem; margin-top: 0.35rem; flex-shrink: 0; }
+
+/* Dashboard preview inside card */
+.dash-preview {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0.25rem 0;
+}
+
+.dash-topbar {
+  background: var(--bg);
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dash-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+
+.dash-body {
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.dash-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.dash-stat-block {
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dash-stat-val {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--copper), var(--copper-light));
+  width: 70%;
+}
+
+.dash-stat-lbl {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  width: 85%;
+}
+
+.dash-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  flex: 1;
+  padding-top: 4px;
+}
+
+.dash-bar {
+  flex: 1;
+  background: var(--border);
+  border-radius: 2px 2px 0 0;
+  min-height: 6px;
+}
+
+.dash-bar.hi {
+  background: linear-gradient(to top, var(--copper), var(--copper-light));
+}
+
+/* Marketing banner */
+.mkt-banner {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.mkt-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.mkt-banner-left > i {
+  font-size: 1.6rem;
+  color: var(--copper);
+  flex-shrink: 0;
+}
+
+.mkt-banner-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.mkt-banner-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.btn-copper {
+  background: var(--copper);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 40px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-copper:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* ── ABOUT ── */
+.about-sec { background: var(--bg2); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-text h2 { margin-bottom: 1.25rem; }
+
+.about-text p {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.partner {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.partner:last-child { border-bottom: none; }
+.partner:hover { background: var(--bg); }
+
+.p-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--copper-dim);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 0.95rem;
+  color: var(--copper);
+  flex-shrink: 0;
+}
+
+.p-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 0.97rem;
+  color: var(--text);
+  margin-bottom: 0.15rem;
+}
+.p-role { font-size: 0.75rem; color: var(--text-muted); }
+
+.diffs {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.diff {
+  background: var(--surface);
+  padding: 1.1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  transition: background 0.2s;
+}
+.diff:hover { background: var(--bg); }
+.diff i { color: var(--copper); font-size: 0.8rem; margin-top: 0.2rem; flex-shrink: 0; }
+.diff-txt { font-size: 0.78rem; color: var(--text-muted); line-height: 1.55; }
+.diff-txt strong { color: var(--text); display: block; font-size: 0.8rem; margin-bottom: 0.15rem; font-weight: 600; }
+
+/* ── BUDGET ── */
+.budget-sec { background: var(--bg); }
+
+.budget-head { text-align: center; margin-bottom: 3.5rem; }
+.budget-head .section-tag { justify-content: center; }
+.budget-head .section-tag::before { display: none; }
+.budget-head h2 { margin: 0 auto 0.85rem; }
+.budget-head .lead { margin: 0 auto; text-align: center; }
+
+.budget-wrap {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.budget-left { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.group-label {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.group-label i { color: var(--copper); font-size: 0.78rem; }
+.group-hint { font-weight: 400; color: var(--text-light); font-size: 0.7rem; }
+
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.opt {
+  padding: 0.45rem 0.95rem;
+  border-radius: 40px;
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  background: var(--surface);
+}
+.opt:hover { border-color: var(--copper); color: var(--text); }
+.opt.sel {
+  background: var(--copper-dim);
+  border-color: var(--copper);
+  color: var(--copper);
+  font-weight: 600;
+}
+
+.obs-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  resize: vertical;
+  min-height: 100px;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.obs-input::placeholder { color: var(--text-light); }
+.obs-input:focus { border-color: var(--copper); }
+
+.summary-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  position: sticky;
+  top: 90px;
+  box-shadow: var(--shadow);
+}
+
+.sum-header {
+  padding: 1.1rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sum-header i { color: var(--copper); }
+
+.sum-empty {
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+.sum-empty i { font-size: 1.4rem; color: var(--text-light); opacity: 0.5; }
+
+.sum-items { padding: 0.85rem 1.4rem; display: flex; flex-direction: column; gap: 0; }
+
+.sum-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.76rem;
+}
+.sum-row:last-child { border-bottom: none; }
+.sum-row-lbl { color: var(--text-muted); flex: 1; line-height: 1.5; }
+.sum-row-cat { color: var(--copper); font-size: 0.63rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0; }
+
+.sum-footer {
+  padding: 1rem 1.4rem 1.4rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sum-disclaimer { font-size: 0.7rem; color: var(--text-light); line-height: 1.6; text-align: center; }
+
+.whatsapp-btn {
+  background: #25d366;
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  padding: 0.8rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  transition: background 0.2s, transform 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.whatsapp-btn:hover { background: #1db954; transform: translateY(-1px); }
+
+/* ── CTA ── */
+.cta-sec {
+  background: var(--cta-bg);
+  padding: 7rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.35s;
+}
+
+.cta-sec::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 500px; height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(184,115,51,0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-sec h2 {
+  color: var(--cta-text);
+  margin-bottom: 1rem;
+}
+
+.cta-sec p {
+  color: var(--cta-sub);
+  font-size: 0.97rem;
+  margin-bottom: 2.5rem;
+}
+
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.btn-light {
+  background: #f5f2ee;
+  color: #1a1714;
+  padding: 0.9rem 2.2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-light:hover { opacity: 0.88; transform: translateY(-2px); }
+
+.btn-ghost-light {
+  color: var(--cta-ghost-color);
+  padding: 0.9rem 1.75rem;
+  border-radius: 40px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border: 1px solid var(--cta-ghost-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: all 0.2s;
+}
+.btn-ghost-light:hover {
+  border-color: rgba(212,149,106,0.55);
+  background: rgba(184,115,51,0.1);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2);
+  padding: 2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.footer-logo span { color: var(--copper); }
+
+.footer-copy { font-size: 0.73rem; color: var(--text-light); }
+
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-size: 0.76rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--copper); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-left > * { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+.hero-left .tag { animation-delay: 0.05s; }
+.hero-left h1 { animation-delay: 0.18s; }
+.hero-left .hero-sub { animation-delay: 0.3s; }
+.hero-left .hero-btns { animation-delay: 0.42s; }
+.hero-left .hero-stats { animation-delay: 0.54s; }
+
+.hero-mockup { opacity: 0; animation: fadeUp 0.7s 0.28s ease forwards; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 1rem 1.5rem; }
+  nav ul { display: none; }
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .fp1, .fp2 { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .process-head { grid-template-columns: 1fr; gap: 1.25rem; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .plans-grid.g3 { grid-template-columns: 1fr; }
+  .plans-grid.g2 { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .mkt-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .budget-wrap { grid-template-columns: 1fr; }
+  .summary-box { position: static; }
+  footer { padding: 1.75rem 1.5rem; flex-direction: column; align-items: flex-start; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Duo<span>Core</span></a>
+  <ul>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#marketing">Marketing</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+    <a href="#orcamento" class="btn-primary">Montar orçamento</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="tag">Agência de desenvolvimento web</p>
+      <h1>Sites que <em>vendem</em><br>enquanto você dorme.</h1>
+      <p class="hero-sub">Transformamos a presença digital da sua empresa em resultado real — com design premium, código moderno e experiência que converte visitantes em clientes.</p>
+      <div class="hero-btns">
+        <a href="#planos" class="btn-dark"><i class="fa-solid fa-arrow-right"></i> Ver planos</a>
+        <a href="#portfolio" class="btn-outline"><i class="fa-solid fa-eye"></i> Portfólio</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">6<span>+</span></div><div class="stat-lbl">Planos disponíveis</div></div>
+        <div><div class="stat-num">100<span>%</span></div><div class="stat-lbl">Foco em resultado</div></div>
+        <div><div class="stat-num">2</div><div class="stat-lbl">Sócios dedicados</div></div>
+      </div>
+    </div>
+    <div class="hero-mockup">
+      <div class="float-pill fp1"><i class="fa-solid fa-chart-line"></i> +200% conversão</div>
+      <div class="float-pill fp2"><i class="fa-solid fa-shield-halved"></i> Qualidade garantida</div>
+      <div class="mockup-card">
+        <div class="mock-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <div class="mock-url">seusite.com.br</div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-hero-block">
+            <div class="mline accent"></div>
+            <div class="mline h14"></div>
+            <div class="mline h10"></div>
+            <div class="mline w40"></div>
+            <div class="mock-btns"><div class="mbtn1"></div><div class="mbtn2"></div></div>
+          </div>
+          <div class="mock-grid">
+            <div class="mock-mini"><div class="mini-icon"><i class="fa-solid fa-bolt"></i></div><div class="mline" style="width:80%;height:6px;"></div><div class="mline" style="width:60%;height:5px;"></div></div>
+            <div class="mock-mini"><div class="mini-icon"><i class="fa-solid fa-chart-line"></i></div><div class="mline" style="width:80%;height:6px;"></div><div class="mline" style="width:60%;height:5px;"></div></div>
+            <div class="mock-mini"><div class="mini-icon"><i class="fa-solid fa-mobile-screen"></i></div><div class="mline" style="width:80%;height:6px;"></div><div class="mline" style="width:60%;height:5px;"></div></div>
+            <div class="mock-mini"><div class="mini-icon"><i class="fa-solid fa-table-columns"></i></div><div class="mline" style="width:80%;height:6px;"></div><div class="mline" style="width:60%;height:5px;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="process-sec" id="processo">
+  <div class="container">
+    <div class="process-head">
+      <div>
+        <p class="section-tag reveal">Metodologia</p>
+        <h2 class="reveal">Como entregamos resultados reais</h2>
+      </div>
+      <p class="lead reveal">Cada projeto segue um processo estruturado para garantir que seu site vá além do visual — ele performa, converte e cresce com o seu negócio.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
+        <div class="step-title">Briefing estratégico</div>
+        <div class="step-desc">Entendemos o seu negócio, público e objetivos antes de qualquer linha de código.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+        <div class="step-title">Design exclusivo</div>
+        <div class="step-desc">Criamos um design único e responsivo, alinhado com a identidade visual da marca.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fa-solid fa-code"></i></div>
+        <div class="step-title">Desenvolvimento</div>
+        <div class="step-desc">Código limpo com JavaScript moderno, animações fluidas e performance otimizada.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fa-solid fa-rocket"></i></div>
+        <div class="step-title">Entrega e suporte</div>
+        <div class="step-desc">Publicamos, testamos e mantemos seu site evoluindo com manutenção ativa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section class="portfolio-sec" id="portfolio">
+  <div class="container">
+    <div class="portfolio-head">
+      <div>
+        <p class="section-tag reveal">Portfólio</p>
+        <h2 class="reveal">Projetos que entregam resultado</h2>
+      </div>
+      <p class="lead reveal" style="max-width:320px;text-align:right;">Cada projeto é único — construído do zero para o cliente.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="pf-card reveal">
+        <div class="pf-thumb">
+          <div class="pf-preview">
+            <div class="pf-bar"><div class="pf-dot" style="background:#ff5f57;"></div><div class="pf-dot" style="background:#febc2e;"></div><div class="pf-dot" style="background:#28c840;"></div></div>
+            <div class="pf-body"><div class="prow ac"></div><div class="prow w80"></div><div class="prow w65"></div><div class="pcols"><div class="pcol"></div><div class="pcol"></div></div></div>
+          </div>
+        </div>
+        <div class="pf-overlay"><div class="pf-cat">Landing Page</div><div class="pf-name">Projeto Exemplo 01</div><div class="pf-desc">Landing page de alto impacto com foco em conversão.</div></div>
+      </div>
+      <div class="pf-card reveal">
+        <div class="pf-thumb">
+          <div class="pf-preview">
+            <div class="pf-bar"><div class="pf-dot" style="background:#ff5f57;"></div><div class="pf-dot" style="background:#febc2e;"></div><div class="pf-dot" style="background:#28c840;"></div></div>
+            <div class="pf-body"><div class="prow w80"></div><div class="prow ac"></div><div class="prow w65"></div><div class="pcols"><div class="pcol"></div><div class="pcol"></div><div class="pcol"></div></div></div>
+          </div>
+        </div>
+        <div class="pf-overlay"><div class="pf-cat">Site Institucional</div><div class="pf-name">Projeto Exemplo 02</div><div class="pf-desc">Site multipáginas com design premium.</div></div>
+      </div>
+      <div class="pf-card reveal">
+        <div class="pf-thumb">
+          <div class="pf-preview">
+            <div class="pf-bar"><div class="pf-dot" style="background:#ff5f57;"></div><div class="pf-dot" style="background:#febc2e;"></div><div class="pf-dot" style="background:#28c840;"></div></div>
+            <div class="pf-body"><div class="prow w80"></div><div class="prow w65"></div><div class="prow ac"></div><div class="pcols"><div class="pcol"></div><div class="pcol"></div></div></div>
+          </div>
+        </div>
+        <div class="pf-overlay"><div class="pf-cat">E-commerce</div><div class="pf-name">Projeto Exemplo 03</div><div class="pf-desc">Loja virtual completa com sistema de pagamento.</div></div>
+      </div>
+      <div class="pf-card reveal">
+        <div class="pf-thumb">
+          <div class="pf-preview">
+            <div class="pf-bar"><div class="pf-dot" style="background:#ff5f57;"></div><div class="pf-dot" style="background:#febc2e;"></div><div class="pf-dot" style="background:#28c840;"></div></div>
+            <div class="pf-body"><div class="prow ac"></div><div class="prow w80"></div><div class="pcols"><div class="pcol" style="height:32px;"></div><div class="pcol" style="height:32px;"></div></div><div class="prow w65"></div></div>
+          </div>
+        </div>
+        <div class="pf-overlay"><div class="pf-cat">Plano Avançado</div><div class="pf-name">Projeto Exemplo 04</div><div class="pf-desc">Site completo com animações avançadas e performance otimizada.</div></div>
+      </div>
+      <div class="pf-card reveal">
+        <div class="pf-thumb">
+          <div class="pf-preview">
+            <div class="pf-bar"><div class="pf-dot" style="background:#ff5f57;"></div><div class="pf-dot" style="background:#febc2e;"></div><div class="pf-dot" style="background:#28c840;"></div></div>
+            <div class="pf-body"><div class="prow w65"></div><div class="prow ac"></div><div class="prow w80"></div><div class="pcols"><div class="pcol"></div><div class="pcol"></div></div></div>
+          </div>
+        </div>
+        <div class="pf-overlay"><div class="pf-cat">Landing Page</div><div class="pf-name">Projeto Exemplo 05</div><div class="pf-desc">Landing page responsiva com WhatsApp e redes sociais.</div></div>
+      </div>
+      <div class="pf-card reveal">
+        <div class="pf-thumb">
+          <div class="pf-preview">
+            <div class="pf-bar"><div class="pf-dot" style="background:#ff5f57;"></div><div class="pf-dot" style="background:#febc2e;"></div><div class="pf-dot" style="background:#28c840;"></div></div>
+            <div class="pf-body">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;"><div style="background:rgba(184,115,51,0.3);border-radius:3px;height:14px;"></div><div style="background:var(--border);border-radius:3px;height:14px;"></div><div style="background:var(--border);border-radius:3px;height:14px;"></div></div>
+              <div style="display:flex;align-items:flex-end;gap:2px;height:22px;"><div style="flex:1;background:rgba(184,115,51,0.2);border-radius:2px 2px 0 0;height:40%;"></div><div style="flex:1;background:rgba(184,115,51,0.5);border-radius:2px 2px 0 0;height:70%;"></div><div style="flex:1;background:rgba(184,115,51,0.35);border-radius:2px 2px 0 0;height:55%;"></div><div style="flex:1;background:rgba(184,115,51,0.7);border-radius:2px 2px 0 0;height:90%;"></div></div>
+              <div class="prow w80"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pf-overlay"><div class="pf-cat">Sistema Interno</div><div class="pf-name">Projeto Exemplo 06</div><div class="pf-desc">Dashboard com métricas em tempo real para uso interno.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETING -->
+<section class="mkt-sec" id="marketing">
+  <div class="container">
+
+    <div class="mkt-head reveal">
+      <p class="sec-label">Além do site</p>
+      <h2>Soluções digitais completas para sua empresa</h2>
+      <p class="sec-desc">
+        Não entregamos apenas sites — criamos sistemas, dashboards e estratégias digitais completas para acelerar seu negócio.
+      </p>
+    </div>
+
+    <div class="mkt-grid">
+
+      <!-- META ADS -->
+      <div class="mkt-card reveal">
+        <div class="mkt-icon-wrap"><i class="fa-brands fa-meta"></i></div>
+        <div class="mkt-card-body">
+          <div class="mkt-title">Tráfego Pago — Meta Ads</div>
+          <div class="mkt-desc">
+            Campanhas no Facebook e Instagram focadas em gerar clientes com o menor custo possível.
+          </div>
+          <ul class="mkt-list">
+            <li><i class="fa-solid fa-angle-right"></i> Criação e gestão de campanhas</li>
+            <li><i class="fa-solid fa-angle-right"></i> Segmentação estratégica</li>
+            <li><i class="fa-solid fa-angle-right"></i> Criativos e copies</li>
+            <li><i class="fa-solid fa-angle-right"></i> Relatórios de performance</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GOOGLE ADS -->
+      <div class="mkt-card reveal">
+        <div class="mkt-icon-wrap"><i class="fa-brands fa-google"></i></div>
+        <div class="mkt-card-body">
+          <div class="mkt-title">Tráfego Pago — Google Ads</div>
+          <div class="mkt-desc">
+            Colocamos sua empresa no topo do Google no momento certo.
+          </div>
+          <ul class="mkt-list">
+            <li><i class="fa-solid fa-angle-right"></i> Campanhas de pesquisa</li>
+            <li><i class="fa-solid fa-angle-right"></i> Palavras-chave estratégicas</li>
+            <li><i class="fa-solid fa-angle-right"></i> Otimização de ROI</li>
+            <li><i class="fa-solid fa-angle-right"></i> Monitoramento contínuo</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DASHBOARDS -->
+      <div class="mkt-card reveal">
+        <div class="mkt-icon-wrap"><i class="fa-solid fa-table-columns"></i></div>
+        <div class="mkt-card-body">
+          <div class="mkt-title">Dashboards & Sistemas Internos</div>
+          <div class="mkt-desc">
+            Sistemas exclusivos para sua empresa com controle total de dados e operações.
+          </div>
+          <div class="dash-preview">
+            <div class="dash-topbar">
+              <div class="dash-dot" style="background:#ff5f57;"></div>
+              <div class="dash-dot" style="background:#febc2e;"></div>
+              <div class="dash-dot" style="background:#28c840;"></div>
+            </div>
+            <div class="dash-body">
+              <div class="dash-stats">
+                <div class="dash-stat-block"><div class="dash-stat-val"></div><div class="dash-stat-lbl"></div></div>
+                <div class="dash-stat-block"><div class="dash-stat-val" style="width:50%;"></div><div class="dash-stat-lbl"></div></div>
+                <div class="dash-stat-block"><div class="dash-stat-val" style="width:85%;"></div><div class="dash-stat-lbl"></div></div>
+              </div>
+              <div class="dash-chart">
+                <div class="dash-bar" style="height:40%;"></div>
+                <div class="dash-bar" style="height:65%;"></div>
+                <div class="dash-bar hi" style="height:90%;"></div>
+                <div class="dash-bar" style="height:55%;"></div>
+                <div class="dash-bar hi" style="height:80%;"></div>
+              </div>
+            </div>
+          </div>
+          <ul class="mkt-list">
+            <li><i class="fa-solid fa-angle-right"></i> Login seguro</li>
+            <li><i class="fa-solid fa-angle-right"></i> Gráficos em tempo real</li>
+            <li><i class="fa-solid fa-angle-right"></i> Gestão de dados</li>
+            <li><i class="fa-solid fa-angle-right"></i> Permissões por usuário</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GESTÃO DIGITAL -->
+      <div class="mkt-card reveal">
+        <div class="mkt-icon-wrap"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="mkt-card-body">
+          <div class="mkt-title">Gestão Digital Completa</div>
+          <div class="mkt-desc">
+            Estratégia completa unindo site, redes sociais e anúncios.
+          </div>
+          <ul class="mkt-list">
+            <li><i class="fa-solid fa-angle-right"></i> Diagnóstico completo</li>
+            <li><i class="fa-solid fa-angle-right"></i> Planejamento mensal</li>
+            <li><i class="fa-solid fa-angle-right"></i> Execução e monitoramento</li>
+            <li><i class="fa-solid fa-angle-right"></i> Reuniões de resultado</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BANNER FINAL -->
+    <div class="mkt-banner reveal">
+      <div class="mkt-banner-left">
+        <i class="fa-solid fa-circle-nodes"></i>
+        <div>
+          <div class="mkt-banner-title">Pacote Digital Completo</div>
+          <div class="mkt-banner-sub">
+            Site + sistema + marketing. Tudo integrado em um só lugar.
+          </div>
+        </div>
+      </div>
+      <a href="#orcamento" class="btn-copper" style="flex-shrink:0;">
+        <i class="fa-solid fa-arrow-right"></i> Montar meu pacote
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about-sec" id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-tag reveal">Sobre a DuoCore</p>
+        <h2 class="reveal">Fundada por quem vive o digital</h2>
+        <p class="reveal">Somos uma agência especializada em desenvolvimento web fundada por dois sócios com foco total em criar sites que geram resultado real. Não entregamos templates — entregamos projetos construídos do zero para o seu negócio.</p>
+        <p class="reveal">Nossa diferença está no cuidado com cada detalhe: do código à experiência do usuário final. Cada projeto é tratado como se fosse o nosso próprio, com dedicação e qualidade desde a primeira linha.</p>
+        <div class="diffs reveal">
+          <div class="diff"><i class="fa-solid fa-bolt"></i><div class="diff-txt"><strong>JavaScript avançado</strong>Animações e interações que elevam a percepção de qualidade.</div></div>
+          <div class="diff"><i class="fa-solid fa-mobile-screen"></i><div class="diff-txt"><strong>100% responsivo</strong>Perfeito em qualquer dispositivo.</div></div>
+          <div class="diff"><i class="fa-solid fa-chart-line"></i><div class="diff-txt"><strong>Foco em conversão</strong>Estrutura pensada para transformar visitas em vendas.</div></div>
+          <div class="diff"><i class="fa-solid fa-headset"></i><div class="diff-txt"><strong>Atendimento direto</strong>Você fala com os sócios — sem intermediários.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="about-card reveal">
+          <div class="partner">
+            <div class="p-avatar">S1</div>
+            <div><div class="p-name">Sócio 1</div><div class="p-role">Co-fundador · Desenvolvimento & Front-end</div></div>
+          </div>
+          <div class="partner">
+            <div class="p-avatar">S2</div>
+            <div><div class="p-name">Sócio 2</div><div class="p-role">Co-fundador · Design & Estratégia Digital</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section class="budget-sec" id="orcamento">
+  <div class="container">
+    <div class="budget-head">
+      <p class="section-tag reveal">Orçamento personalizado</p>
+      <h2 class="reveal">Monte o seu projeto aqui</h2>
+      <p class="lead reveal">Selecione o que você precisa e enviaremos um orçamento detalhado direto no WhatsApp.</p>
+    </div>
+    <div class="budget-wrap reveal">
+      <div class="budget-left">
+
+        <div>
+          <div class="group-label"><i class="fa-solid fa-globe"></i> Tipo de projeto</div>
+          <div class="opts" id="opt-tipo">
+            <div class="opt" data-group="tipo" data-val="Landing Page">Landing Page</div>
+            <div class="opt" data-group="tipo" data-val="Site Institucional">Site Institucional</div>
+            <div class="opt" data-group="tipo" data-val="Site Avançado/Premium">Site Avançado / Premium</div>
+            <div class="opt" data-group="tipo" data-val="E-commerce">E-commerce</div>
+            <div class="opt" data-group="tipo" data-val="E-commerce Premium">E-commerce Premium</div>
+            <div class="opt" data-group="tipo" data-val="Sistema Interno / Dashboard">Sistema Interno / Dashboard</div>
+            <div class="opt" data-group="tipo" data-val="Sistema Avançado (Corporativo)">Sistema Avançado</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="group-label"><i class="fa-solid fa-sliders"></i> Recursos desejados <span class="group-hint">(múltipla escolha)</span></div>
+          <div class="opts multi" id="opt-recursos">
+            <div class="opt multi" data-group="recursos" data-val="Animações JavaScript avançadas">Animações JavaScript</div>
+            <div class="opt multi" data-group="recursos" data-val="Formulário de contato">Formulário de contato</div>
+            <div class="opt multi" data-group="recursos" data-val="Integração com WhatsApp">Integração WhatsApp</div>
+            <div class="opt multi" data-group="recursos" data-val="Sistema de pagamento">Sistema de pagamento</div>
+            <div class="opt multi" data-group="recursos" data-val="Área de membros / Login">Área de membros / Login</div>
+            <div class="opt multi" data-group="recursos" data-val="Dashboard com métricas e gráficos">Dashboard com gráficos</div>
+            <div class="opt multi" data-group="recursos" data-val="Controle de permissões">Controle de permissões</div>
+            <div class="opt multi" data-group="recursos" data-val="Relatórios e exportação de dados">Relatórios / Exportação</div>
+            <div class="opt multi" data-group="recursos" data-val="Blog integrado">Blog integrado</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="group-label"><i class="fa-solid fa-rotate"></i> Manutenção mensal</div>
+          <div class="opts" id="opt-manut">
+            <div class="opt" data-group="manut" data-val="Sem manutenção">Sem manutenção</div>
+            <div class="opt" data-group="manut" data-val="Manutenção básica (1 alt/mês)">Básica</div>
+            <div class="opt" data-group="manut" data-val="Manutenção profissional (2 alt/mês)">Profissional</div>
+            <div class="opt" data-group="manut" data-val="Manutenção avançada (3+ alt/mês)">Avançada</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="group-label"><i class="fa-solid fa-clock"></i> Prazo desejado</div>
+          <div class="opts" id="opt-prazo">
+            <div class="opt" data-group="prazo" data-val="Urgente (até 7 dias)">Urgente</div>
+            <div class="opt" data-group="prazo" data-val="Normal (15–30 dias)">Normal</div>
+            <div class="opt" data-group="prazo" data-val="Sem pressa (30+ dias)">Sem pressa</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="group-label"><i class="fa-solid fa-pen"></i> Detalhes do projeto</div>
+          <textarea class="obs-input" id="obs-input" placeholder="Descreva brevemente o seu negócio, o objetivo do site/sistema e qualquer detalhe relevante..."></textarea>
+        </div>
+
+      </div>
+
+      <div>
+        <div class="summary-box" id="summary">
+          <div class="sum-header"><i class="fa-solid fa-receipt"></i> Resumo do pedido</div>
+          <div class="sum-empty" id="sum-empty">
+            <i class="fa-solid fa-hand-pointer"></i>
+            <span>Selecione os itens ao lado para montar seu orçamento</span>
+          </div>
+          <div class="sum-items" id="sum-items"></div>
+          <div class="sum-footer" id="sum-footer" style="display:none;">
+            <div class="sum-disclaimer">Valores são estimativas — o orçamento final será enviado após análise.</div>
+            <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+              <i class="fa-brands fa-whatsapp"></i> Enviar no WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="contato">
+  <div class="container">
+    <h2 class="reveal">Pronto para ter um site<br>que trabalha por você?</h2>
+    <p class="reveal">Fale com a DuoCore e receba um orçamento personalizado sem compromisso.</p>
+    <div class="cta-btns reveal">
+      <a href="https://wa.me/5500000000000" class="btn-light" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+      </a>
+      <a href="mailto:contato@duocore.com.br" class="btn-ghost-light">
+        <i class="fa-solid fa-envelope"></i> Enviar e-mail
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Duo<span>Core</span></a>
+  <div class="footer-copy">© 2025 DuoCore — Todos os direitos reservados.</div>
+  <div class="footer-links">
+    <a href="#processo">Processo</a>
+    <a href="#planos">Planos</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#marketing">Marketing</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#orcamento">Orçamento</a>
+  </div>
+</footer>
+
+<script>
+// ── Theme toggle
+const html = document.documentElement;
+const toggleBtn = document.getElementById('themeToggle');
+const icon = toggleBtn.querySelector('i');
+
+const savedTheme = localStorage.getItem('duocore-theme') || 'light';
+html.setAttribute('data-theme', savedTheme);
+updateIcon(savedTheme);
+
+toggleBtn.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('duocore-theme', next);
+  updateIcon(next);
+});
+
+function updateIcon(theme) {
+  icon.className = theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+}
+
+// ── Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 60);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Nav shrink
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.padding = window.scrollY > 60 ? '0.7rem 3rem' : '1rem 3rem';
+});
+
+// ── Budget builder
+const state = {};
+
+function updateSummary() {
+  const items = document.getElementById('sum-items');
+  const empty = document.getElementById('sum-empty');
+  const footer = document.getElementById('sum-footer');
+  items.innerHTML = '';
+
+  const labels = { tipo: 'Projeto', recursos: 'Recurso', manut: 'Manutenção', prazo: 'Prazo' };
+  let hasAny = false;
+
+  for (const [group, vals] of Object.entries(state)) {
+    if (!vals || (Array.isArray(vals) && vals.length === 0)) continue;
+    const arr = Array.isArray(vals) ? vals : [vals];
+    arr.forEach(v => {
+      if (!v) return;
+      hasAny = true;
+      const row = document.createElement('div');
+      row.className = 'sum-row';
+      row.innerHTML = `<span class="sum-row-lbl">${v}</span><span class="sum-row-cat">${labels[group] || group}</span>`;
+      items.appendChild(row);
+    });
+  }
+
+  empty.style.display = hasAny ? 'none' : 'flex';
+  footer.style.display = hasAny ? 'flex' : 'none';
+}
+
+// Single-select groups
+document.querySelectorAll('.opts:not(.multi) .opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const group = btn.dataset.group;
+    document.querySelectorAll(`[data-group="${group}"]`).forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    state[group] = btn.dataset.val;
+    updateSummary();
+  });
+});
+
+// Multi-select groups
+document.querySelectorAll('.opts.multi .opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('sel');
+    const group = btn.dataset.group;
+    if (!state[group]) state[group] = [];
+    if (btn.classList.contains('sel')) {
+      state[group].push(btn.dataset.val);
+    } else {
+      state[group] = state[group].filter(v => v !== btn.dataset.val);
+    }
+    updateSummary();
+  });
+});
+
+function sendToWhatsApp() {
+  let msg = '🚀 *Orçamento — DuoCore*\n\n';
+  const labels = { tipo: 'Tipo de projeto', recursos: 'Recursos', manut: 'Manutenção', prazo: 'Prazo' };
+
+  for (const [group, vals] of Object.entries(state)) {
+    const arr = Array.isArray(vals) ? vals : [vals];
+    if (!arr.length || !arr[0]) continue;
+    msg += `*${labels[group] || group}:*\n`;
+    arr.forEach(v => { msg += `• ${v}\n`; });
+    msg += '\n';
+  }
+
+  const obs = document.getElementById('obs-input').value.trim();
+  if (obs) msg += `*Detalhes:*\n${obs}\n`;
+
+  window.open(`https://wa.me/5500000000000?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>
